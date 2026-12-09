@@ -1,0 +1,82 @@
+<!doctype html>
+<meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Engram — learning dashboard</title><style>
+:root{--bg:#faf9f6;--surface:#fff;--ink:#201c26;--muted:#6f697a;--line:#e3e0da;
+--accent:#6d4aa8;--accent-soft:#efe9f8;--good:#3e7d5a;--warn:#9a6b0f;--bad:#ad4f44;
+--good-soft:#e4f0e9;--warn-soft:#f7efdc;}
+@media (prefers-color-scheme:dark){:root{--bg:#171420;--surface:#201c2b;--ink:#eae6f2;
+--muted:#9a93a8;--line:#332e40;--accent:#b29be8;--accent-soft:#2b2440;--good:#7cc49b;
+--warn:#e0b45c;--bad:#e08a82;--good-soft:#1e2f26;--warn-soft:#322a1c;}}
+:root[data-theme=light]{--bg:#faf9f6;--surface:#fff;--ink:#201c26;--muted:#6f697a;
+--line:#e3e0da;--accent:#6d4aa8;--accent-soft:#efe9f8;--good:#3e7d5a;--warn:#9a6b0f;
+--bad:#ad4f44;--good-soft:#e4f0e9;--warn-soft:#f7efdc;}
+:root[data-theme=dark]{--bg:#171420;--surface:#201c2b;--ink:#eae6f2;--muted:#9a93a8;
+--line:#332e40;--accent:#b29be8;--accent-soft:#2b2440;--good:#7cc49b;--warn:#e0b45c;
+--bad:#e08a82;--good-soft:#1e2f26;--warn-soft:#322a1c;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.55 "Iowan Old Style",Palatino,Charter,Georgia,serif;padding:0 20px 64px}
+main{max-width:880px;margin:0 auto}
+h1{font-size:26px;margin:40px 0 4px}h2{font-size:18px;margin:36px 0 10px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 24px}
+.mono,td,th,.chip{font-family:ui-monospace,"SF Mono",Menlo,monospace;
+font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:20px;
+background:var(--surface)}
+.chip b{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;
+padding:16px 18px;margin:12px 0}
+.goal{color:var(--muted);font-size:13px;margin:2px 0 10px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin:8px 0 4px}
+.bar span{display:block;height:100%}
+.legend{font-size:12px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:10px}
+th{text-align:left;color:var(--muted);font-weight:500;font-size:11px;
+text-transform:uppercase;letter-spacing:.08em;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:5px 8px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+.dot-review{color:var(--good)}.dot-learning{color:var(--warn)}.dot-new{color:var(--muted)}
+.hbar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+.hbar .track{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.hbar .fill{height:100%;background:var(--accent)}
+.hbar .lab{width:70px}.hbar .val{width:110px;text-align:right;color:var(--muted);font-size:12px}
+.note{color:var(--muted);font-size:13px}
+.flag{color:var(--accent)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);
+color:var(--muted);font-size:12px}
+</style><main>
+<h1>Engram</h1><p class='sub'>learning dashboard · generated 2026-10-12 · all data local</p>
+<div class='chips'><span class='chip'>streak <b>1 day</b></span><span class='chip'>due today <b>0</b></span><span class='chip'>pending grading <b>0</b></span><span class='chip'>receipts <b>2</b></span><span class='chip'>open misconceptions <b>3</b></span></div>
+<div class='card'><h2 style='margin:0'>Computational Neuroscience Foundations, Arc 1: Neuron to Network (16 nodes, first of a longer path)</h2>
+<p class='goal'>goal: Build a first-principles foundation toward a PhD in neuroinformatics / computational neuroscience / neuroAI, from what a neuron is up to the artificial neuron as its abstraction</p>
+<div class='bar'><span style='width:5.9%;background:var(--good)'></span><span style='width:5.9%;background:var(--warn)'></span></div>
+<p class='legend'>1 retained · 1 learning · 15 untouched</p>
+<table><tr><th></th><th>concept</th><th>stability</th><th>due</th><th>lapses</th></tr><tr><td class='dot-learning'>◐</td><td>neuron-io-architecture </td><td>1.4d</td><td>2026-10-13</td><td></td></tr><tr><td class='dot-review'>●</td><td>ion-gradients <span class='flag'>*</span></td><td>3.7d</td><td>2026-10-16</td><td></td></tr><tr><td class='dot-new'>·</td><td>resting-potential <span class='flag'>†</span></td><td>—</td><td>—</td><td></td></tr><tr><td class='dot-new'>·</td><td>nernst-potential </td><td>—</td><td>—</td><td></td></tr><tr><td class='dot-new'>·</td><td>membrane-leaky-integrator <span class='flag'>†</span></td><td>—</td><td>—</td><td></td></tr><tr><td class='dot-new'>·</td><td>action-potential </td><td>—</td><td>—</td><td></td></tr><tr><td class='dot-new'>·</td><td>lif-simulation </td><td>—</td><td>—</td><td></td></tr><tr><td class='dot-new'>·</td><td>synaptic-transmission </td><td>—</td><td>—</td><td></td></tr><tr><td class='dot-new'>·</td><td>synapse-sign </td><td>—</td><td>—</td><td></td></tr><tr><td class='dot-new'>·</td><td>dendritic-summation </td><td>—</td><td>—</td><td></td></tr><tr><td class='dot-new'>·</td><td>rate-vs-temporal-code </td><td>—</td><td>—</td><td></td></tr><tr><td class='dot-new'>·</td><td>hebbian-plasticity <span class='flag'>†</span></td><td>—</td><td>—</td><td></td></tr><tr><td class='dot-new'>·</td><td>stdp </td><td>—</td><td>—</td><td></td></tr><tr><td class='dot-new'>·</td><td>feedforward-vs-recurrent </td><td>—</td><td>—</td><td></td></tr><tr><td class='dot-new'>·</td><td>lateral-inhibition </td><td>—</td><td>—</td><td></td></tr><tr><td class='dot-new'>·</td><td>artificial-neuron-abstraction </td><td>—</td><td>—</td><td></td></tr><tr><td class='dot-new'>·</td><td>capstone </td><td>—</td><td>—</td><td></td></tr></table></div>
+<h2>The loop</h2>
+<p class='note'>nothing has come due yet — the loop has not been tested</p>
+<h2>Retention — recall by days since you first learned it</h2>
+<p class='note' style='color:var(--bad)'><b>grader unaudited — QWK unknown; run /coach audit</b></p>
+<p class='note'>insufficient-data (no reviews yet)</p>
+<h2>Workload vs retention — your own curve</h2>
+<div class='chips'><span class='chip'>80% <b>0.4/day</b></span><span class='chip'>85% <b>0.7/day</b></span><span class='chip'>90% <b>1.2/day</b></span><span class='chip'>95% <b>1.5/day</b></span></div>
+<p class='note'>at 90% desired retention you&#x27;d clear about 1.2 reviews a day across 2 scheduled concepts; raising it to 95% roughly increases that.</p>
+<p class='note'>model-derived (your own stabilities through the FSRS interval formula); NOT a recommendation — Anki removed theirs, and Engram&#x27;s receipts carry no review durations to price the trade honestly (docs/13 §2.6)</p>
+<h2>Transfer — does the idea fire in different clothes?</h2>
+<p class='note' style='color:var(--bad)'><b>NO CAPABILITY HAS EVER BEEN MEASURED. 16 concepts carry a transfer question; 0 are mature enough to be asked it.</b></p>
+<p class='note'><b>Never pooled with retention above.</b> Retention asks whether the memory survived; transfer asks whether the capability fires. One of them is the one you actually paid for.</p>
+<h2>The grader behind every number above</h2>
+<p class='note'>the grader that writes every receipt has never itself been graded. Its agreement with human adjudication is unknown, so every number it feeds is unearned. `/coach audit` measures it in about four minutes.</p>
+<h2>Recall by memory strength <span class='note' style='font-size:13px;font-weight:400'>(the older view — grouped by how durable the memory is, not by how long ago you learned it)</span></h2>
+<p class='note'>No review outcomes yet — retention appears here after your first scheduled /review sessions.</p>
+<h2>Calibration</h2>
+<p class='note'>No honest confidence data yet — confidence is recorded only when you actually say a number before feedback. It is never estimated for you.</p>
+<h2>Encoding medium</h2>
+<p class='note'>No explorable-encoded reviews yet — once explorables enter the mix, their retention is compared against dialogue-only encoding here, from your own receipts.</p>
+<h2>Open misconceptions</h2>
+<div class='card'><span class='mono' style='font-size:12px'>compneuro-neuron-to-network / neuron-io-architecture</span><p style='margin:6px 0 0'>pretest, confidence 90: believes the axon is the connector between two neurons; the axon is the output cable, the junction itself is the synapse</p></div>
+<div class='card'><span class='mono' style='font-size:12px'>compneuro-neuron-to-network / neuron-io-architecture</span><p style='margin:6px 0 0'>assessor: the axon carries/releases chemicals along its length, rather than conducting an electrical signal that triggers chemical release only at the terminals</p></div>
+<div class='card'><span class='mono' style='font-size:12px'>compneuro-neuron-to-network / neuron-io-architecture</span><p style='margin:6px 0 0'>assessor: dendrites come from other neurons, rather than being this neuron own receiving branches</p></div>
+<h2>Next 7 days</h2>
+<div class='hbar'><span class='lab mono'>2026-10-13</span><span class='track'><span class='fill' style='width:100%'></span></span><span class='val'>1 node</span></div>
+<div class='hbar'><span class='lab mono'>2026-10-16</span><span class='track'><span class='fill' style='width:100%'></span></span><span class='val'>1 node</span></div>
+<footer>state: /srv/bfabriclocal/.claude/learning · regenerate: <span class='mono'>python3 engram.py report</span> · Engram never sends data anywhere.</footer></main>

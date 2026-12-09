@@ -1,0 +1,50 @@
+[
+  {
+    "id": "m_1791791105894_3660991_000",
+    "ts": "2026-10-12",
+    "topic": "compneuro-neuron-to-network",
+    "node": "neuron-io-architecture",
+    "description": "pretest, confidence 90: believes the axon is the connector between two neurons; the axon is the output cable, the junction itself is the synapse",
+    "status": "open"
+  },
+  {
+    "id": "m_1791802002617_3787226_000",
+    "ts": "2026-10-12",
+    "topic": "compneuro-neuron-to-network",
+    "node": "neuron-io-architecture",
+    "description": "assessor: the axon carries/releases chemicals along its length, rather than conducting an electrical signal that triggers chemical release only at the terminals",
+    "status": "open"
+  },
+  {
+    "id": "m_1791802002734_3787227_000",
+    "ts": "2026-10-12",
+    "topic": "compneuro-neuron-to-network",
+    "node": "neuron-io-architecture",
+    "description": "assessor: dendrites come from other neurons, rather than being this neuron own receiving branches",
+    "status": "open"
+  },
+  {
+    "id": "m_1796810412208_1220823_000",
+    "ts": "2026-12-09",
+    "topic": "owasp-llm-top10-2025",
+    "node": "instruction-data-blur",
+    "description": "Assumes checking and restricting text before it reaches the LLM is the defence (input filtering as the fix), with no notion that the model has no structural boundary between instructions and data",
+    "status": "open"
+  },
+  {
+    "id": "m_1796812079319_1240589_000",
+    "ts": "2026-12-09",
+    "topic": "owasp-llm-top10-2025",
+    "node": "instruction-data-blur",
+    "description": "Clearly marking untrusted text in the prompt (delimiters/labels) is offered as a remedy, but such markings are themselves just tokens and create no enforced boundary",
+    "status": "open"
+  },
+  {
+    "id": "m_1796820937443_1355263_000",
+    "ts": "2026-12-09",
+    "topic": "owasp-llm-top10-2025",
+    "node": "trust-boundaries",
+    "description": "Live web retrieval treated as 'the same problem as training data' (poisoning) rather than as the primary channel for indirect prompt injection at inference time; indirect injection attributed only to internal retrieval",
+    "status": "open"
+  }
+]

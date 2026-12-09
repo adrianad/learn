@@ -1,0 +1,2 @@
+- [Compneuro paused](compneuro-paused.md) — don't surface compneuro reviews until user resumes
+- [OWASP engram topic](owasp-engram-topic.md) — owasp-llm-top10-2025, arc 2 = Agentic Top 10 pending, fact-based

@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "git pull --rebase --autostash -q || true" } ] }
+    ],
+    "SessionEnd": [
+      { "hooks": [ { "type": "command", "command": "git add -A && (git diff --cached --quiet || git commit -q -m \"sync $(hostname) $(date +%F-%H%M)\") && git push -q || true" } ] }
+    ]
+  }
+}

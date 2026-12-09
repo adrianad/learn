@@ -1,0 +1,778 @@
+{
+  "topic": "compneuro-neuron-to-network",
+  "title": "Computational Neuroscience Foundations, Arc 1: Neuron to Network (16 nodes, first of a longer path)",
+  "goal": "Build a first-principles foundation toward a PhD in neuroinformatics / computational neuroscience / neuroAI, from what a neuron is up to the artificial neuron as its abstraction",
+  "order": [
+    "neuron-io-architecture",
+    "ion-gradients",
+    "resting-potential",
+    "nernst-potential",
+    "membrane-leaky-integrator",
+    "action-potential",
+    "lif-simulation",
+    "synaptic-transmission",
+    "synapse-sign",
+    "dendritic-summation",
+    "rate-vs-temporal-code",
+    "hebbian-plasticity",
+    "stdp",
+    "feedforward-vs-recurrent",
+    "lateral-inhibition",
+    "artificial-neuron-abstraction",
+    "capstone"
+  ],
+  "nodes": {
+    "neuron-io-architecture": {
+      "claim": "A neuron is a cell built to collect many inputs on its dendrites, combine them in the soma, and send one output signal down its axon to distant cells, so information moves quickly over long distances.",
+      "probe": "Name the three main parts of a neuron in the order a signal flows through them, and say what job each part does in the cell's input-to-output pipeline.",
+      "rubric": [
+        "names dendrites as the part that receives inputs from other cells",
+        "names the soma (cell body) as where inputs are combined/integrated",
+        "names the axon as the output line that carries the signal on to other cells"
+      ],
+      "transfer_probe": "A midfield playmaker receives passes from many teammates, decides, and plays one long ball forward. Map dendrites, soma and axon onto this, then name one way the analogy breaks.",
+      "why_chain": [],
+      "edges": {
+        "requires": [],
+        "derives_from": [],
+        "contrasts_with": [],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": false,
+      "kind": "concept",
+      "viz": {
+        "affordance": "some",
+        "kind": "structural",
+        "hook": "Annotated neuron diagram with signal-flow arrows from the dendrites through the soma to the axon terminals, so the learner can't picture the signal flowing both ways."
+      },
+      "fsrs": {
+        "s": 1.4003,
+        "d": 6.3916,
+        "due": "2026-10-13",
+        "last": "2026-10-12",
+        "reps": 1,
+        "lapses": 0,
+        "dose": true
+      },
+      "state": "learning",
+      "artifact": null,
+      "arc": 1
+    },
+    "ion-gradients": {
+      "claim": "Ion pumps, chiefly the Na+/K+ pump, keep K+ concentrated inside the neuron while Na+, Cl- and Ca2+ are concentrated outside.",
+      "probe": "For each of K+, Na+, Cl- and Ca2+, say whether it is more concentrated inside or outside a neuron, and name the molecular machine that maintains the K+/Na+ imbalance.",
+      "rubric": [
+        "K+ higher inside",
+        "Na+ and Ca2+ higher outside",
+        "Cl- higher outside",
+        "names the Na+/K+ pump (Na+/K+-ATPase)"
+      ],
+      "transfer_probe": null,
+      "why_chain": [],
+      "edges": {
+        "requires": [],
+        "derives_from": [],
+        "contrasts_with": [],
+        "analogous_to": []
+      },
+      "arbitrary": true,
+      "threshold": false,
+      "kind": "fact",
+      "viz": null,
+      "fsrs": {
+        "s": 3.7145,
+        "d": 5.1618,
+        "due": "2026-10-16",
+        "last": "2026-10-12",
+        "reps": 1,
+        "lapses": 0,
+        "dose": true
+      },
+      "state": "review",
+      "artifact": null,
+      "arc": 1
+    },
+    "resting-potential": {
+      "claim": "At rest the membrane is mostly permeable to K+, so K+ diffuses out down its concentration gradient until the negative charge left inside pulls back as hard as diffusion pushes out, which leaves the inside at about -70 mV.",
+      "probe": "Explain why the inside of a resting neuron sits at a negative voltage. Which ion moves, in which direction, what force drives it, and what force eventually stops the net movement?",
+      "rubric": [
+        "identifies K+ as the main ion the resting membrane is permeable to",
+        "says K+ flows outward, driven by its concentration gradient (diffusion)",
+        "explains that the outflow leaves the inside negative, creating an electrical force pulling K+ back in",
+        "states that net movement stops when the electrical and diffusional forces balance (equilibrium, no net flux)"
+      ],
+      "transfer_probe": "Suppose the resting membrane suddenly became mostly permeable to Na+ instead of K+. Predict the sign of the inside voltage and explain why, using the same force-balance argument.",
+      "why_chain": [
+        "ion-gradients"
+      ],
+      "edges": {
+        "requires": [
+          "ion-gradients",
+          "neuron-io-architecture"
+        ],
+        "derives_from": [
+          "ion-gradients"
+        ],
+        "contrasts_with": [],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": true,
+      "kind": "concept",
+      "viz": {
+        "affordance": "high",
+        "kind": "causal-parameter",
+        "hook": "Learners often think the pump itself makes the voltage. Keep the gradient but set K+ permeability to zero: no voltage appears. Then raise permeability and watch the voltage settle where diffusion and electrical pull cancel."
+      },
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "state": "new",
+      "artifact": null,
+      "arc": 1
+    },
+    "nernst-potential": {
+      "claim": "An ion's equilibrium (reversal) potential is E = (61.5 mV / z) * log10([out]/[in]) at body temperature. It is the voltage at which the electrical force on that ion exactly cancels its concentration gradient.",
+      "probe": "At 37 °C, K+ is 5 mM outside and 140 mM inside a neuron. Compute the K+ equilibrium potential in mV, showing the formula you use, and check that the sign of your answer makes physical sense.",
+      "rubric": [
+        "setup: writes the Nernst equation with z = +1 and the concentration ratio as [out]/[in]",
+        "method: uses ~61.5 mV with log10 (or the equivalent (RT/zF)·ln form) as the prefactor",
+        "execution: gets about -89 mV (log10(5/140) ≈ -1.45)",
+        "verification: explains the negative sign: K+ is concentrated inside, so the interior must be negative to hold it in"
+      ],
+      "transfer_probe": "Cl- is 110 mM outside and 10 mM inside. Compute E_Cl and say whether opening Cl- channels on a cell resting at -65 mV would push its voltage up or down.",
+      "why_chain": [
+        "ion-gradients",
+        "resting-potential"
+      ],
+      "edges": {
+        "requires": [
+          "ion-gradients",
+          "resting-potential"
+        ],
+        "derives_from": [
+          "resting-potential"
+        ],
+        "contrasts_with": [],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": false,
+      "kind": "procedure",
+      "practice": {
+        "problem_frame": "Vary the ion (K+, Na+, Cl-, Ca2+, so z is +1, -1 or +2) and its inside/outside concentrations within physiological ranges (e.g. K+ out 2-20 mM / in 100-150 mM; Na+ out 120-150 / in 5-20; Cl- out 100-130 / in 4-30; Ca2+ out 1-2 mM / in ~0.0001 mM). Keep the frame fixed: compute E_ion at 37 °C and sanity-check its sign.",
+        "discriminates_from": [],
+        "verify": "Substitute back: 10^(z·E/61.5 mV) must equal [out]/[in]. For a cation the sign of E is positive when it is concentrated outside and negative when concentrated inside; for an anion the sign flips.",
+        "error_bank": [
+          {
+            "error": "Inverts the ratio ([in]/[out]) and reports E_K ≈ +89 mV",
+            "misconception": "Treats the formula as symbol-matching instead of reasoning that a cation concentrated inside needs a negative interior to hold it"
+          },
+          {
+            "error": "Ignores z for Cl- or Ca2+ (no sign flip, no halving)",
+            "misconception": "Believes the equilibrium depends only on concentrations, not on the charge the electric field acts on"
+          },
+          {
+            "error": "Reports E_K (-89 mV) as the neuron's resting potential",
+            "misconception": "Conflates one ion's equilibrium with the membrane's permeability-weighted mix; a small Na+ leak pulls rest up to about -70 mV (a documented physiology-education misconception about the resting potential)"
+          }
+        ]
+      },
+      "viz": null,
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "state": "new",
+      "artifact": null,
+      "arc": 1
+    },
+    "membrane-leaky-integrator": {
+      "claim": "Electrically, the membrane is a capacitor in parallel with a leak resistor, so input current charges the voltage toward E_L + R·I with time constant τ = RC and the charge leaks away once input stops. In effect the neuron integrates its recent input over a window of about τ.",
+      "probe": "Model the passive neuron membrane as a simple electrical circuit. Which two components do you need, and what does each represent physically? After a constant current step switches on, describe how the voltage changes over time, what sets the speed, and what happens when the current switches off.",
+      "rubric": [
+        "capacitor = the thin lipid membrane holding separated charge",
+        "resistor = the leak (ion channels) letting current escape across the membrane",
+        "voltage rises exponentially toward a plateau (E_L + R·I) with time constant τ = RC",
+        "after switch-off the voltage decays back to rest with the same τ (old input is forgotten)"
+      ],
+      "transfer_probe": "An exponential moving average h_t = (1-α)·h_(t-1) + α·x_t is a leaky integrator. What plays the role of τ? Predict what happens to two input pulses that arrive 0.1·τ apart versus 5·τ apart.",
+      "why_chain": [
+        "ion-gradients",
+        "resting-potential"
+      ],
+      "edges": {
+        "requires": [
+          "resting-potential"
+        ],
+        "derives_from": [
+          "resting-potential"
+        ],
+        "contrasts_with": [],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": true,
+      "kind": "concept",
+      "viz": {
+        "affordance": "high",
+        "kind": "causal-parameter",
+        "hook": "Learners expect input pulses always to accumulate. Let them drag τ and the spacing between pulses, and watch pulses spaced more than ~τ apart leak away instead of stacking."
+      },
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "state": "new",
+      "artifact": null,
+      "arc": 1
+    },
+    "action-potential": {
+      "claim": "Once depolarization crosses threshold, voltage-gated Na+ channels open and the Na+ influx depolarizes the membrane further, opening still more of them. This positive feedback produces a stereotyped all-or-none spike, which Na+ channel inactivation and delayed K+ outflow then terminate.",
+      "probe": "Explain why a neuron's spike is all-or-none rather than graded with input size. What happens at threshold, which channels drive the upstroke, why does the upstroke become self-sustaining, and what ends it?",
+      "rubric": [
+        "voltage-gated Na+ channels open at threshold and Na+ flows in",
+        "identifies the positive-feedback loop: depolarization opens more Na+ channels, which depolarize further",
+        "explains all-or-none: below threshold the loop does not take off; above it, it runs to the same stereotyped peak whatever the input size",
+        "ending: Na+ channel inactivation plus voltage-gated K+ outflow repolarize the membrane"
+      ],
+      "transfer_probe": "A Mexican wave in a football stadium either sweeps the whole ground or dies out. Map threshold, positive feedback and termination (the analog of Na+ inactivation) onto it.",
+      "why_chain": [
+        "ion-gradients",
+        "resting-potential",
+        "membrane-leaky-integrator"
+      ],
+      "edges": {
+        "requires": [
+          "membrane-leaky-integrator",
+          "ion-gradients"
+        ],
+        "derives_from": [
+          "membrane-leaky-integrator"
+        ],
+        "contrasts_with": [
+          "synaptic-transmission"
+        ],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": false,
+      "kind": "concept",
+      "viz": {
+        "affordance": "high",
+        "kind": "dynamic-process",
+        "hook": "Learners predict that a bigger stimulus gives a bigger spike. A stimulus-amplitude slider shows nothing below threshold and an identical spike above it, with Na+ and K+ conductances unfolding over time."
+      },
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "state": "new",
+      "artifact": null,
+      "arc": 1
+    },
+    "lif-simulation": {
+      "claim": "The leaky integrate-and-fire (LIF) model keeps only the leaky-integrator membrane plus a threshold rule. Each step, V <- V + (dt/τ)·(-(V - E_L) + R·I); whenever V >= θ, record a spike and reset V to V_reset.",
+      "probe": "An LIF neuron has E_L = -70 mV, θ = -50 mV, V_reset = -70 mV, τ = 10 ms, constant input R·I = 25 mV, dt = 1 ms and V(0) = -70 mV. Using Euler steps, compute V at t = 1 ms and t = 2 ms. Then, without simulating further, decide whether this neuron will ever spike and justify your answer with the steady-state voltage.",
+      "rubric": [
+        "setup: writes the Euler update with leak term -(V - E_L) and input R·I, scaled by dt/τ",
+        "execution: V(1) = -67.5 mV and V(2) ≈ -65.25 mV",
+        "method: computes the steady state V∞ = E_L + R·I = -45 mV",
+        "verification: concludes it will spike because V∞ (-45 mV) lies above θ (-50 mV)"
+      ],
+      "transfer_probe": "In a turn-based strategy game, a fortress's damage meter decays 10% per turn toward zero, gains your attack each turn, and the fortress falls (resetting the meter) at 100. With an attack of 8 per turn, will it ever fall? What minimum constant attack is needed?",
+      "why_chain": [
+        "resting-potential",
+        "membrane-leaky-integrator",
+        "action-potential"
+      ],
+      "edges": {
+        "requires": [
+          "membrane-leaky-integrator",
+          "action-potential"
+        ],
+        "derives_from": [
+          "membrane-leaky-integrator",
+          "action-potential"
+        ],
+        "contrasts_with": [],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": false,
+      "kind": "procedure",
+      "viz": {
+        "affordance": "high",
+        "kind": "causal-parameter",
+        "hook": "Learners assume any constant input eventually causes a spike. Drag R·I below θ - E_L and watch V plateau forever under threshold; drag it above and watch regular spike-reset cycles appear."
+      },
+      "practice": {
+        "problem_frame": "Vary τ (5-30 ms), R·I (5-40 mV), dt (0.1-2 ms), θ (-55 to -45 mV), V_reset (-75 to -60 mV) and V(0). Always ask for 1-3 Euler steps plus a spike/no-spike verdict from comparing V∞ with θ. Sometimes start V just below θ so a spike and reset happen within the requested steps.",
+        "discriminates_from": [],
+        "verify": "Compare with the exact solution V(t) = V∞ + (V0 - V∞)·e^(-t/τ), with V∞ = E_L + R·I; Euler values should be close when dt/τ is small. The neuron spikes under constant input if and only if V∞ > θ.",
+        "error_bank": [
+          {
+            "error": "Drops the leak term and gets V(2) = -65.0 mV, concluding that any positive input eventually fires",
+            "misconception": "Treats the neuron as a perfect integrator (a counter) rather than a leaky one that forgets"
+          },
+          {
+            "error": "Writes the leak as +(V - E_L), so V runs away from rest instead of relaxing toward it",
+            "misconception": "Has the leak's sign backwards: the leak always pulls V back toward E_L"
+          },
+          {
+            "error": "Lets V keep rising past θ without resetting, or adds a spike height to V",
+            "misconception": "Thinks LIF simulates the spike waveform; the model replaces the spike with an event plus reset"
+          }
+        ]
+      },
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "state": "new",
+      "artifact": null,
+      "arc": 1
+    },
+    "synaptic-transmission": {
+      "claim": "At a chemical synapse, an arriving spike opens Ca2+ channels, the Ca2+ triggers vesicles to release neurotransmitter, and transmitter binding to postsynaptic receptor-channels produces a graded postsynaptic potential. The digital spike is turned back into an analog signal.",
+      "probe": "Trace what happens at a chemical synapse from the moment a spike reaches the axon terminal to the voltage change in the next neuron. Is that postsynaptic voltage change all-or-none or graded?",
+      "rubric": [
+        "the spike opens voltage-gated Ca2+ channels and Ca2+ enters the terminal",
+        "Ca2+ triggers vesicle fusion and neurotransmitter release into the synaptic cleft",
+        "transmitter binds postsynaptic receptors that open ion channels",
+        "the postsynaptic potential is graded (its size depends on transmitter released and receptors available), not all-or-none"
+      ],
+      "transfer_probe": "In a message-passing system the sender always emits the same fixed-size packet, but how strongly the receiver reacts depends on how many handlers it has registered. Map spike, vesicle release, receptors and PSP onto this, and say where the 'synaptic weight' lives.",
+      "why_chain": [],
+      "edges": {
+        "requires": [
+          "action-potential",
+          "ion-gradients"
+        ],
+        "derives_from": [],
+        "contrasts_with": [
+          "action-potential"
+        ],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": false,
+      "kind": "concept",
+      "viz": {
+        "affordance": "some",
+        "kind": "dynamic-process",
+        "hook": "Step-through animation of spike arrival, Ca2+ entry, vesicle release and receptor opening, with the PSP size changing as the number of receptors is varied."
+      },
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "state": "new",
+      "artifact": null,
+      "arc": 1
+    },
+    "synapse-sign": {
+      "claim": "Whether a synapse excites or inhibits depends on the reversal potential of the channel its receptor opens. Glutamate-gated cation channels (reversal ≈ 0 mV, above threshold) depolarize, while GABA-gated Cl- channels (reversal ≈ -70 mV, at or below rest) hold the cell below threshold.",
+      "probe": "What property of the postsynaptic channel decides whether a synapse is excitatory or inhibitory? Illustrate with the brain's main excitatory and main inhibitory transmitters: name each one, the ion(s) its channel passes, and roughly where its reversal potential sits relative to threshold.",
+      "rubric": [
+        "the reversal (equilibrium) potential of the opened channel, relative to threshold, decides the sign",
+        "glutamate: cation (Na+/K+) channel, reversal ≈ 0 mV, above threshold, so excitatory",
+        "GABA: Cl- channel, reversal ≈ -70 mV, near or below rest, so inhibitory"
+      ],
+      "transfer_probe": "A GABA synapse opens Cl- channels on a neuron with E_Cl = -55 mV, resting at -65 mV, threshold -50 mV. The synapse depolarizes the cell. Is it excitatory or inhibitory? Explain.",
+      "why_chain": [
+        "resting-potential",
+        "nernst-potential"
+      ],
+      "edges": {
+        "requires": [
+          "synaptic-transmission",
+          "nernst-potential"
+        ],
+        "derives_from": [
+          "nernst-potential"
+        ],
+        "contrasts_with": [],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": false,
+      "kind": "concept",
+      "viz": {
+        "affordance": "some",
+        "kind": "causal-parameter",
+        "hook": "Number line showing rest, threshold and a draggable reversal potential; the voltage always moves toward the reversal, so the sign of the synapse comes from where the reversal sits."
+      },
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "state": "new",
+      "artifact": null,
+      "arc": 1
+    },
+    "dendritic-summation": {
+      "claim": "The soma's voltage is roughly a sum of postsynaptic potentials across synapses (spatial summation) and across time within about τ (temporal summation). Each PSP is scaled by synaptic strength and attenuated by its distance from the soma, and inhibitory inputs enter negatively.",
+      "probe": "A single EPSP is far too small to make a neuron fire. Explain the two ways many EPSPs can combine to reach threshold, what limits how far apart in time inputs can arrive and still add up, and how an input's location on the dendrite and an IPSP each change the total.",
+      "rubric": [
+        "spatial summation: simultaneous inputs at different synapses add",
+        "temporal summation: repeated inputs add if they arrive within roughly the membrane time constant τ",
+        "inputs farther out on the dendrite are attenuated more by the time they reach the soma",
+        "IPSPs subtract from (or shunt) the sum"
+      ],
+      "transfer_probe": "In a strategy game, a castle falls once accumulated damage reaches 10, but its walls regenerate 20% of the damage each turn. Map spatial summation, temporal summation, τ and distance attenuation onto attacks from several armies at different ranges.",
+      "why_chain": [
+        "resting-potential",
+        "membrane-leaky-integrator"
+      ],
+      "edges": {
+        "requires": [
+          "membrane-leaky-integrator",
+          "synapse-sign"
+        ],
+        "derives_from": [
+          "membrane-leaky-integrator"
+        ],
+        "contrasts_with": [],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": false,
+      "kind": "concept",
+      "viz": {
+        "affordance": "some",
+        "kind": "structural",
+        "hook": "Drag a synapse along the dendrite and watch the EPSP it contributes at the soma shrink, so the learner can't keep treating all inputs as equal."
+      },
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "state": "new",
+      "artifact": null,
+      "arc": 1
+    },
+    "rate-vs-temporal-code": {
+      "claim": "A spike train can carry information in its spike count per time window (rate code: robust but slow to read) or in precise spike times such as latency, order or synchrony (temporal code: fast but timing-sensitive).",
+      "probe": "Describe two different ways information could be encoded in a neuron's spike train. For each, say what feature a downstream reader measures, and give one advantage and one cost.",
+      "rubric": [
+        "rate code: information is in the spike count / firing rate over a time window",
+        "temporal code: information is in precise spike times (latency, relative order, synchrony)",
+        "rate code trade-off: robust to timing jitter, but needs time to average (slow)",
+        "temporal code trade-off: fast and high-capacity, but needs precise timing (noise-sensitive)"
+      ],
+      "transfer_probe": "A scout rates a striker by goals per season, while another looks at when the goals come (late equalizers, first-minute strikes). Which is a rate code and which a temporal code? Why does the fact that humans recognise images in about 150 ms argue against relying only on rate codes?",
+      "why_chain": [],
+      "edges": {
+        "requires": [
+          "action-potential"
+        ],
+        "derives_from": [],
+        "contrasts_with": [],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": false,
+      "kind": "concept",
+      "viz": {
+        "affordance": "some",
+        "kind": "comparative",
+        "hook": "Two spike trains with identical spike counts but different timing: a rate reader sees them as the same and a timing reader does not."
+      },
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "state": "new",
+      "artifact": null,
+      "arc": 1
+    },
+    "hebbian-plasticity": {
+      "claim": "Under Hebb's rule a synapse strengthens when presynaptic activity repeatedly coincides with postsynaptic firing (Δw ∝ pre·post), so weights come to encode input-output correlations without any teacher signal. Without a counterbalancing mechanism the rule is unstable.",
+      "probe": "State Hebb's learning rule in words and as a formula for the weight change. What kind of statistical structure in the inputs does it make the weights learn, and what goes wrong if you apply the plain rule forever?",
+      "rubric": [
+        "words: a synapse strengthens when pre- and postsynaptic neurons are active together",
+        "formula: Δw = η·x_pre·y_post (product form)",
+        "weights come to capture correlations between inputs and output (unsupervised, no error signal)",
+        "the plain rule is unstable: weights grow without bound, so normalization, decay or LTD is needed"
+      ],
+      "transfer_probe": "In a football team, imagine every completed pass between two players makes that pair more likely to pass to each other again, whatever the result. Predict what the team's passing network looks like after a season, and name a rule change that would stop it degenerating.",
+      "why_chain": [],
+      "edges": {
+        "requires": [
+          "synaptic-transmission",
+          "action-potential"
+        ],
+        "derives_from": [],
+        "contrasts_with": [],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": true,
+      "kind": "concept",
+      "viz": null,
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "state": "new",
+      "artifact": null,
+      "arc": 1
+    },
+    "stdp": {
+      "claim": "In spike-timing-dependent plasticity, a presynaptic spike a few ms before a postsynaptic spike strengthens the synapse (LTP) and the reverse order weakens it (LTD), with the effect fading over tens of ms. This makes Hebbian learning sensitive to causation rather than mere co-occurrence.",
+      "probe": "In spike-timing-dependent plasticity, how does the change in synaptic strength depend on the relative timing of pre- and postsynaptic spikes? Cover both orders and the timescale, and explain why this makes the rule sensitive to causation rather than just co-occurrence.",
+      "rubric": [
+        "pre-before-post gives potentiation (LTP)",
+        "post-before-pre gives depression (LTD)",
+        "the size of the change decays with |Δt| over roughly tens of ms (about a 20 ms window)",
+        "causality: an input that could have helped cause the spike is rewarded; one that arrived too late to contribute is weakened"
+      ],
+      "transfer_probe": "A football analytics system gives players credit for touches in the 3 seconds before a goal and deducts credit for touches in the 3 seconds after. Map this onto STDP: which part is LTP, which is LTD, and what corresponds to the timing window?",
+      "why_chain": [
+        "hebbian-plasticity"
+      ],
+      "edges": {
+        "requires": [
+          "hebbian-plasticity",
+          "action-potential"
+        ],
+        "derives_from": [
+          "hebbian-plasticity"
+        ],
+        "contrasts_with": [],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": false,
+      "kind": "concept",
+      "viz": {
+        "affordance": "high",
+        "kind": "causal-parameter",
+        "hook": "Learners predict that any near-coincidence strengthens a synapse. Drag Δt across zero and watch the weight change flip sign and fade as |Δt| grows."
+      },
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "state": "new",
+      "artifact": null,
+      "arc": 1
+    },
+    "feedforward-vs-recurrent": {
+      "claim": "In a feedforward circuit activity flows one way, so the output depends only on the current input. Recurrent connections feed activity back, giving the circuit internal state that supports persistent activity (working memory) and attractor dynamics.",
+      "probe": "Contrast feedforward and recurrent neural circuits. How does activity flow in each, what does the output depend on in each, and what computational ability does recurrence add that feedforward lacks? Give one brain example of that ability.",
+      "rubric": [
+        "feedforward: one-way flow, so output is a function of the current input only (no state)",
+        "recurrent: loops feed outputs back as inputs, giving the circuit internal state/memory",
+        "recurrence enables self-sustaining persistent activity / attractor states",
+        "gives a brain example, e.g. persistent firing for prefrontal working memory, a head-direction ring attractor, or pattern completion in hippocampal CA3"
+      ],
+      "transfer_probe": "One board-game engine evaluates each position from scratch; another carries a running memory of the opponent's previous moves. Which corresponds to which circuit type? Name something only the second can do, and the ML architectures (MLP vs RNN) that mirror them.",
+      "why_chain": [],
+      "edges": {
+        "requires": [
+          "dendritic-summation"
+        ],
+        "derives_from": [],
+        "contrasts_with": [],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": false,
+      "kind": "concept",
+      "viz": {
+        "affordance": "high",
+        "kind": "dynamic-process",
+        "hook": "Learners expect activity to vanish once input stops. Toggle the feedback connection, remove the input, and watch the recurrent loop keep firing while the feedforward chain goes silent."
+      },
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "state": "new",
+      "artifact": null,
+      "arc": 1
+    },
+    "lateral-inhibition": {
+      "claim": "In lateral inhibition, active neurons inhibit their neighbours, so differences between neighbouring inputs are amplified. This sharpens edges (contrast enhancement) and, when the inhibition is strong, leaves only the most strongly driven unit active (winner-take-all).",
+      "probe": "In a row of neurons where each one excites its own output but inhibits its neighbours, what happens to the response at a boundary between a weakly driven and a strongly driven region, and why? What happens to the whole population if that inhibition is made very strong?",
+      "rubric": [
+        "at the boundary the response is exaggerated: overshoot on the strong side and undershoot on the weak side (edge/contrast enhancement)",
+        "why: units at the edge get less inhibition (strong side) or more inhibition (weak side) than units inside uniform regions",
+        "very strong inhibition gives winner-take-all: only the most strongly driven unit(s) stay active"
+      ],
+      "transfer_probe": "Softmax with a low temperature approaches argmax. Relate the temperature to lateral-inhibition strength, and say which regime corresponds to contrast enhancement and which to winner-take-all.",
+      "why_chain": [],
+      "edges": {
+        "requires": [
+          "synapse-sign",
+          "feedforward-vs-recurrent"
+        ],
+        "derives_from": [],
+        "contrasts_with": [],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": false,
+      "kind": "concept",
+      "viz": {
+        "affordance": "high",
+        "kind": "causal-parameter",
+        "hook": "Learners predict inhibition simply dims everything. Drag inhibition strength on a step input: first the edges overshoot and undershoot, then the population collapses to a single winner."
+      },
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "state": "new",
+      "artifact": null,
+      "arc": 1
+    },
+    "artificial-neuron-abstraction": {
+      "claim": "An artificial neuron y = f(Σ w_i·x_i + b) keeps the biological neuron's weighted summation of synaptic inputs and its threshold-like output nonlinearity. It drops discrete spikes and membrane time dynamics, Dale's fixed per-neuron sign, dendritic nonlinearities, and local plasticity rules.",
+      "probe": "Write the equation of a standard artificial neuron and map each term onto the biological feature it abstracts. Then name at least three properties of real neurons covered in this arc that the artificial unit drops.",
+      "rubric": [
+        "writes y = f(Σ w_i·x_i + b) or an equivalent form",
+        "maps the terms: x_i ≈ presynaptic firing rates, w_i ≈ signed synaptic strengths, Σ ≈ dendritic/somatic summation, f and b ≈ threshold / firing-rate nonlinearity",
+        "names at least 3 dropped features, e.g. discrete all-or-none spikes and spike timing, membrane leak/time-constant dynamics, Dale's principle (each neuron is wholly excitatory or inhibitory), dendritic nonlinearities, local Hebbian/STDP learning instead of backprop"
+      ],
+      "transfer_probe": "Spiking neural networks and neuromorphic chips put back some of what the artificial neuron dropped. Pick two dropped features and argue what each would buy (e.g. energy efficiency, temporal coding, on-chip local learning) and what it would cost.",
+      "why_chain": [
+        "membrane-leaky-integrator",
+        "dendritic-summation",
+        "lif-simulation"
+      ],
+      "edges": {
+        "requires": [
+          "dendritic-summation",
+          "rate-vs-temporal-code",
+          "lif-simulation",
+          "hebbian-plasticity"
+        ],
+        "derives_from": [
+          "dendritic-summation",
+          "lif-simulation"
+        ],
+        "contrasts_with": [],
+        "analogous_to": []
+      },
+      "arbitrary": false,
+      "threshold": false,
+      "kind": "concept",
+      "viz": null,
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "state": "new",
+      "artifact": null,
+      "arc": 1
+    },
+    "capstone": {
+      "claim": "You can USE Computational Neuroscience Foundations, Arc 1: Neuron to Network (16 nodes, first of a longer path) in your own work, not just explain it.",
+      "probe": "Build the thing. In your real repo, your real notes, your real argument — produce something that only works if you actually understand Computational Neuroscience Foundations, Arc 1: Neuron to Network (16 nodes, first of a longer path). Your stated goal: Build a first-principles foundation toward a PhD in neuroinformatics / computational neuroscience / neuroAI, from what a neuron is up to the artificial neuron as its abstraction. Ship it, then explain which concept made which decision.",
+      "rubric": [
+        "the artifact exists and works (or the argument stands on its own)",
+        "names at least two concepts from this topic that DECIDED something in it",
+        "identifies where the model broke down or needed more than the topic gave"
+      ],
+      "transfer_probe": null,
+      "why_chain": [],
+      "arbitrary": false,
+      "threshold": false,
+      "viz": null,
+      "capstone": true,
+      "edges": {
+        "requires": [
+          "action-potential",
+          "artificial-neuron-abstraction",
+          "dendritic-summation",
+          "feedforward-vs-recurrent",
+          "hebbian-plasticity",
+          "ion-gradients",
+          "lateral-inhibition",
+          "lif-simulation",
+          "membrane-leaky-integrator",
+          "nernst-potential",
+          "neuron-io-architecture",
+          "rate-vs-temporal-code",
+          "resting-potential",
+          "stdp",
+          "synapse-sign",
+          "synaptic-transmission"
+        ]
+      },
+      "state": "new",
+      "fsrs": {
+        "s": null,
+        "d": null,
+        "due": null,
+        "last": null,
+        "reps": 0,
+        "lapses": 0
+      },
+      "artifact": null
+    }
+  },
+  "schema": 1,
+  "created": "2026-10-12"
+}

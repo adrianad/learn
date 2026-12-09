@@ -1,0 +1,1 @@
+{"agentType":"engram:engram-curriculum-architect","isBuiltIn":false,"launchedWithDefaults":true,"description":"Build OWASP LLM+Agentic concept DAG","toolUseId":"toolu_01Fa4jbch4xTC4hbecQQxMUn","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"claude-sonnet-5-5","modelNotNamed":true,"pickedEffortModel":"claude-sonnet-5-5","finished":true}
