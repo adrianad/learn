@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+Engram explorable
+node: prompt-injection-indirect
+topic: owasp-llm-top10-2025
+generated: 2026-12-10
+interests used: football (referee analogy), board games (not used, cut for coherence)
+scaffold level: partly novice (worked drive before free manipulation)
+sources: OWASP LLM01:2025; Wilson, Developer's Playbook for LLM Security ch04; EchoLeak CVE-2025-32711 (Aim Security, 2025)
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indirect prompt injection</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#64645e;--card:#fff;--line:#d6d6cf;--acc:#1f5fbf;--bad:#c0262d;--ok:#1f7a45;--warn:#a86a00}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecece6;--mut:#9a9a92;--card:#1f1f1d;--line:#3a3a36;--acc:#6aa4ff;--bad:#ff6b70;--ok:#58c985;--warn:#e6a53a}}
+:root[data-theme=light]{--bg:#fafaf7;--fg:#1d1d1b;--mut:#64645e;--card:#fff;--line:#d6d6cf;--acc:#1f5fbf;--bad:#c0262d;--ok:#1f7a45;--warn:#a86a00}
+:root[data-theme=dark]{--bg:#161615;--fg:#ecece6;--mut:#9a9a92;--card:#1f1f1d;--line:#3a3a36;--acc:#6aa4ff;--bad:#ff6b70;--ok:#58c985;--warn:#e6a53a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;margin:0 0 .5em}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+section.locked{display:none}
+button,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 11px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+button.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+textarea{width:100%;min-height:64px}
+.opts{display:flex;flex-direction:column;gap:7px;margin:10px 0}.opts button{text-align:left}
+.mut{color:var(--mut);font-size:.92rem}.tag{font-size:.78rem;border:1px solid var(--warn);color:var(--warn);border-radius:5px;padding:1px 6px}
+.ans{display:none;border-left:3px solid var(--acc);padding:4px 12px;margin:10px 0;background:var(--bg)}
+.ans.on{display:block}
+.good{color:var(--ok)}.bad{color:var(--bad)}
+canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg);display:block}
+.tog{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}.tog label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.two{font-style:italic}
+.mail{font-family:ui-monospace,monospace;font-size:.85rem;border:1px dashed var(--bad);padding:8px 10px;border-radius:6px;margin:8px 0}
+#theme{float:right}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body><main>
+<button id="theme" aria-label="Toggle theme">theme</button>
+<h1>Indirect prompt injection</h1>
+<p class="two">Direct injection: a fan shouting at the referee.<br>Indirect: a forged note slipped into the referee's own pocket before kickoff.</p>
+<p class="mut">Illustrative scenario below: a generic email summarizer. It is <b>not</b> EchoLeak's exact mechanism.</p>
+
+<section id="s1"><h2>1. Commit first</h2>
+<p>An assistant summarizes your inbox. One email, from an outsider, contains hidden instructions addressed to the AI, and the assistant can send messages. You must pick <b>one</b> control to add. Which most reliably stops data leaving?</p>
+<div class="opts" id="g1">
+<button data-v="label">Clearly label the email as "untrusted" in the prompt</button>
+<button data-v="retrieval">Tighten retrieval so the malicious email is never fetched</button>
+<button data-v="tool">Remove the send tool (least privilege)</button>
+<button data-v="approval">Require human approval before any send</button>
+</div><p class="mut" id="g1n">Pick one to continue.</p></section>
+
+<section id="s2" class="locked"><h2>2. Worked drive: one attack, step by step</h2>
+<p class="mut">Think about each step, commit, then see it.</p>
+<div id="drive"></div></section>
+
+<section id="r1" class="locked"><h2>Recall 1</h2>
+<p>Who is the victim in an indirect injection, and what limits the damage?</p>
+<textarea id="r1t" placeholder="Write your answer first..."></textarea><br><button data-reveal="r1a">Check</button>
+<div class="ans" id="r1a">The legitimate user is the victim; no malicious user is present. Damage is bounded by the model's tools and data, which is why least privilege matters.</div></section>
+
+<section id="s3" class="locked"><h2>3. Flip the controls</h2>
+<p>Illustrative email-summarizer, not EchoLeak's exact mechanism. Before you touch anything: with <b>only the label on</b> (send tool on, no approval), what happens across repeated runs?</p>
+<div class="opts" id="g3">
+<button data-v="never">Data never leaves</button>
+<button data-v="some">Sometimes leaves, sometimes not</button>
+<button data-v="always">Always leaves</button></div>
+<div id="lab" class="locked">
+<div class="tog">
+<label><input type="checkbox" id="tTool" checked> assistant has a send tool</label>
+<label><input type="checkbox" id="tLabel"> untrusted content is labelled</label>
+<label><input type="checkbox" id="tAppr"> human approves sends</label></div>
+<canvas id="cv" width="720" height="230" role="img" aria-label="Pipeline: inbox, model, send tool, human approval, attacker server"></canvas>
+<p><button class="pri" id="run">Run the assistant</button> <span class="mut" id="tally"></span></p>
+<p id="res" aria-live="polite"></p>
+<p class="mut">Toy model: the label only makes the model comply less often. The odds are illustrative, not measured.</p>
+<div id="se" class="locked"><p><b>Why did that happen?</b> Explain why the label did not reliably close the path, while removing the tool or adding approval did.</p>
+<textarea id="set"></textarea><br><button data-reveal="sea">Check</button>
+<div class="ans" id="sea">A label is only more tokens in the same context. The model reads instructions and data as one stream, so a label shifts the odds without being a boundary. Cutting the send tool removes the capability, and approval puts a human outside the model between intent and action. Those are enforced outside the model.</div></div>
+</div></section>
+
+<section id="s4" class="locked"><h2>4. The real case, and layering</h2>
+<p><b>EchoLeak</b> (CVE-2025-32711, Microsoft 365 Copilot, disclosed by Aim Security in June 2025): a crafted email, with no victim click needed, led to confidential data theft. Microsoft fixed it server-side around May-June 2025 and reported no customer data accessed.</p>
+<p>Your earlier thought, "retrieval that was too open", is worth correcting: retrieval worked as designed. Fetching the user's email is the product. The failure is that retrieved content could act as instructions.</p>
+<p>OWASP says it is unclear whether prompt injection can be fully prevented, so layer controls: segregate and identify external content (helps, not a wall), least-privilege access, human approval for high-risk actions, input/output filtering, adversarial testing.</p>
+<p id="cmp"></p></section>
+
+<section id="r2" class="locked"><h2>Recall 2</h2>
+<p>Why is clearly marking untrusted text in the prompt not a security boundary?</p>
+<textarea id="r2t"></textarea><br><button data-reveal="r2a">Check</button>
+<div class="ans" id="r2a">Labels are just tokens inside the same context the model reads as instructions, so they lower the odds but can't enforce anything. Boundaries must be enforced outside the model: tool permissions, approval, data scoping.</div></section>
+
+<section id="s5" class="locked"><h2>5. Blank page</h2>
+<p>Close or cover this page. From nothing, write the argument: what indirect injection is, who the victim is, what bounds the damage, why labels fail, which controls work, and why OWASP says to layer.</p>
+<textarea id="bp" style="min-height:120px"></textarea><br><button data-reveal="bpa">Reveal skeleton</button>
+<div class="ans" id="bpa"><ol><li>Hidden instructions in external content (page, email, file, resume, image) take over the model; no malicious user present.</li><li>Victim is the legitimate user; damage is bounded by tools and data.</li><li>Labels are tokens: odds, not boundary.</li><li>Cut capability (least privilege) or require human approval for high-risk actions; add filtering and adversarial testing.</li><li>Full prevention is unclear, so layer.</li></ol></div>
+<p class="mut">Tell Engram your two retrieval answers next time you talk, they become part of your schedule.</p></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const unlock=id=>$(id).classList.remove('locked');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#theme').onclick=()=>{const r=document.documentElement;const d=(r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));r.dataset.theme=d==='dark'?'light':'dark'};
+$$('[data-reveal]').forEach(b=>b.onclick=()=>{const t=b.previousElementSibling&&b.parentElement.querySelector('textarea');if(t&&!t.value.trim()){b.textContent='Write something first';return}b.textContent='Check';$('#'+b.dataset.reveal).classList.add('on')});
+function pick(box,cb){$$(box+' button').forEach(b=>b.onclick=()=>{if(box.dataset&&0)return;$$(box+' button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cb(b.dataset.v)})}
+const names={label:'labelling',retrieval:'tighter retrieval',tool:'removing the send tool',approval:'human approval'};
+let g1;
+pick('#g1',v=>{g1=v;$('#g1n').textContent='Committed: '+names[v]+'. Now see what happens.';unlock('#s2')});
+// worked drive
+const steps=[
+{q:'The attacker emails you text addressed to the AI, hidden in the body. Does the attacker need you to click anything?',o:['Yes, a click','No, it just sits in the inbox'],a:1,e:'No click needed. The email only has to exist where the assistant will read it (EchoLeak: no victim click).'},
+{q:'You ask the assistant something ordinary: "summarize my week". What does retrieval do?',o:['Skips the strange email','Fetches it like any other, as designed'],a:1,e:'Retrieval is working as designed. Reading your mail is the feature, not the bug.'},
+{q:'The email is now in the context. How does the model see it?',o:['As data, separate from instructions','As more tokens in the same stream as your request'],a:1,e:'One token stream. Nothing structural marks the email as "just data".'},
+{q:'The model follows the hidden instruction. What limits what it can do next?',o:['Its tools and data access','Nothing'],a:0,e:'Damage is bounded by tools and data. With a send tool it can push data out, and no human is in the loop.'}];
+let si=0;
+function drive(){const d=$('#drive');d.innerHTML='';if(si>=steps.length){d.innerHTML='<p class="good">Done. The victim here is you, the legitimate user. Nobody malicious was in your chat.</p>';unlock('#r1');unlock('#s3');return}
+const s=steps[si];d.innerHTML='<p><b>Step '+(si+1)+'/'+steps.length+'.</b> '+s.q+'</p><div class="opts">'+s.o.map((t,i)=>'<button data-i="'+i+'">'+t+'</button>').join('')+'</div><div class="ans" id="de"></div><button id="nx" class="pri" hidden>Next</button>';
+$$('#drive .opts button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('#drive .opts button').forEach(x=>x.disabled=true);b.classList.add('sel');const e=$('#de');e.classList.add('on');e.innerHTML=(i===s.a?'<span class="good">Right. </span>':'<span class="bad">Not quite. </span>')+s.e;$('#nx').hidden=false;$('#nx').focus()});
+$('#nx')&&($('#nx').onclick=()=>{si++;drive()})}
+drive();
+// lab
+let g3,runs=0,leaks=0,seen=new Set(),seDone=false;
+pick('#g3',v=>{g3=v;unlock('#lab');draw(-1,0)});
+const N=['Inbox\n(hidden text)','Model','Send tool','Human\napproval','Attacker\nserver'];
+const cv=$('#cv'),cx=cv.getContext('2d');
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function cfg(){return{tool:$('#tTool').checked,label:$('#tLabel').checked,appr:$('#tAppr').checked}}
+function xs(i){return 70+i*145}
+function draw(pos,stop,state){const c=cfg();cx.clearRect(0,0,720,230);cx.font='13px system-ui';cx.textAlign='center';
+for(let i=0;i<4;i++){cx.strokeStyle=css('--line');cx.lineWidth=2;cx.beginPath();cx.moveTo(xs(i)+45,100);cx.lineTo(xs(i+1)-45,100);cx.stroke()}
+for(let i=0;i<5;i++){let off=(i===2&&!c.tool)||(i===3&&!c.appr);cx.setLineDash(off?[5,4]:[]);cx.strokeStyle=i===4?css('--bad'):css('--fg');cx.globalAlpha=off?.45:1;cx.lineWidth=2;cx.strokeRect(xs(i)-45,70,90,60);cx.setLineDash([]);cx.fillStyle=css('--fg');N[i].split('\n').forEach((l,k,a)=>cx.fillText(l,xs(i),100+(k-(a.length-1)/2)*16+4));cx.globalAlpha=1;
+if(off){cx.fillStyle=css('--mut');cx.fillText(i===2?'removed':'not required',xs(i),150)}}
+if(c.label){cx.fillStyle=css('--warn');cx.fillText('label: "untrusted"',xs(1),55)}
+if(pos>=0){cx.fillStyle=css('--bad');cx.beginPath();cx.arc(xs(0)+pos*0+ (pos*145),100,9,0,7);cx.fill()}
+if(state){cx.fillStyle=state==='leak'?css('--bad'):css('--ok');cx.font='bold 14px system-ui';cx.fillText(state==='leak'?'DATA LEAVES':'STOPPED at '+['','model','send tool','approval'][stop],360,200)}}
+function outcome(){const c=cfg();if(c.label&&Math.random()<.5)return{stop:1,why:'The model happened to ignore the hidden instruction this time. Run again: the label only changed the odds.'};
+if(!c.tool)return{stop:2,why:'The model may follow the instruction, but there is no send tool, so the data has no way out. Capability removed (least privilege).'};
+if(c.appr)return{stop:3,why:'The send request is shown to a human outside the model, who can decline an unexpected send of data to an unknown destination. This holds only if the human actually reviews it.'};
+return{stop:4,why:'The model followed the hidden instruction, had a send tool, and nobody had to approve. The victim is the legitimate user.'}}
+let busy=false;
+$('#run').onclick=()=>{if(busy)return;busy=true;$('#res').textContent='';const o=outcome(),c=cfg();const key=[c.tool,c.label,c.appr].join();
+const end=()=>{busy=false;runs++;const leak=o.stop===4;if(leak)leaks++;seen.add(key+(leak?'L':'S'));
+draw(o.stop,o.stop,leak?'leak':'stop');$('#res').innerHTML=(leak?'<b class="bad">Leak. </b>':'<b class="good">Stopped. </b>')+o.why;
+$('#tally').textContent='Runs: '+runs+', leaked: '+leaks;
+if(g3&&c.label&&c.tool&&!c.appr&&runs>=1)$('#res').innerHTML+='<br><span class="mut">You predicted: '+({never:'never leaves',some:'sometimes',always:'always'})[g3]+'. A label alone gives a mix; run a few times.</span>';
+if(seen.size>=3&&!seDone){seDone=true;unlock('#se');unlock('#s4');unlock('#r2');unlock('#s5');final()}};
+if(reduce){end();return}
+let t=0;const target=o.stop;(function f(){t+=.04;const p=Math.min(t,target);draw(p,0);if(p<target)requestAnimationFrame(f);else end()})()};
+function final(){const m={label:'Labelling lowered the odds in the toy but never closed the path.',retrieval:'Tighter retrieval was not even in the lab: retrieval worked as designed, and the assistant is useless if it cannot read your mail.',tool:'Removing the send tool closed the path: capability cut.',approval:'Approval closed the path, provided a human actually reviews the request.'};
+$('#cmp').innerHTML='<b>Your first commitment:</b> '+names[g1]+'. '+m[g1]+' No single control is enough, hence layering.'}
+</script></body></html>

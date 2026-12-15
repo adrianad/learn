@@ -43,15 +43,15 @@
       "kind": "concept",
       "viz": null,
       "fsrs": {
-        "s": 1.4003,
-        "d": 6.3916,
-        "due": "2026-12-10",
-        "last": "2026-12-09",
-        "reps": 1,
+        "s": 1.9898,
+        "d": 7.2232,
+        "due": "2026-12-12",
+        "last": "2026-12-10",
+        "reps": 2,
         "lapses": 0,
         "dose": true
       },
-      "state": "learning",
+      "state": "review",
       "artifact": null,
       "arc": 1,
       "revised": [
@@ -194,15 +194,16 @@
         "hook": "Step through an email-summarizer: toggle whether the assistant has a 'send' tool and whether untrusted content is labelled, and watch the hidden instruction travel from inbox to model to attacker server, or stop."
       },
       "fsrs": {
-        "s": null,
-        "d": null,
-        "due": null,
-        "last": null,
-        "reps": 0,
-        "lapses": 0
+        "s": 1.4003,
+        "d": 6.3916,
+        "due": "2026-12-11",
+        "last": "2026-12-10",
+        "reps": 1,
+        "lapses": 0,
+        "dose": true
       },
-      "state": "new",
-      "artifact": null,
+      "state": "learning",
+      "artifact": "artifacts/owasp-llm-top10-2025/prompt-injection-indirect.html",
       "arc": 1
     },
     "excessive-agency": {
