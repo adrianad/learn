@@ -1,0 +1,1 @@
+../engram/agents/engram-curriculum-architect.md
