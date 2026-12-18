@@ -1,7 +1,13 @@
 {
+  "env": {
+    "ENGRAM_ROOT": ".claude/engram",
+    "ENGRAM_HOME": "engram"
+  },
   "hooks": {
     "SessionStart": [
-      { "hooks": [ { "type": "command", "command": "git pull --rebase --autostash -q || true" } ] }
+      { "hooks": [ { "type": "command", "command": "git pull --rebase --autostash -q || true" } ] },
+      { "matcher": "startup|resume|clear|compact",
+        "hooks": [ { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/engram-env.sh\"", "timeout": 15 } ] }
     ],
     "SessionEnd": [
       { "hooks": [ { "type": "command", "command": "git add -A && (git diff --cached --quiet || git commit -q -m \"sync $(hostname) $(date +%F-%H%M)\") && git push -q || true" } ] }
