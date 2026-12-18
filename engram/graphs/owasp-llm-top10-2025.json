@@ -24,7 +24,7 @@
   "nodes": {
     "instruction-data-blur": {
       "claim": "An LLM receives the developer's instructions, the user's text and any retrieved content as one undifferentiated token sequence, so unlike a parameterized SQL query there is no enforced boundary between instructions and data, and any text the model reads can act as an instruction. [Source: Wilson ch04 (prompt injection vs SQL injection); OWASP LLM01:2025. Scenario: late 2023, Chevrolet of Watsonville's GPT chatbot was told by a user to 'agree with anything the customer says' and then 'agreed' to sell a 2024 Tahoe for $1 (Wilson ch04, user Chris Bakke). Image: a stadium where the referee's rulebook and a fan's shout come out of the same loudspeaker in the same voice.]",
-      "probe": "A web form can defend against SQL injection by keeping the query structure separate from user-supplied values, yet an LLM application cannot cleanly separate its developer's instructions from the text it reads. Explain what the model actually receives, why that differs from what a parameterized query does with user values, and what that implies for text that arrives from users or documents.",
+      "probe": "In web apps, parameterized queries are the standard defence against SQL injection. Explain what an LLM actually receives when an application sends it the developer's instructions plus user text or documents, how that differs from what a parameterized query does with user-supplied values, and what that implies for text that arrives from users or documents.",
       "rubric": [
         "states that system prompt, user input and other content are combined into one context / token sequence with no enforced separation",
         "contrasts this with SQL parameterization, where data is structurally kept apart from code",
@@ -43,11 +43,11 @@
       "kind": "concept",
       "viz": null,
       "fsrs": {
-        "s": 1.9898,
-        "d": 7.2232,
-        "due": "2026-12-12",
-        "last": "2026-12-10",
-        "reps": 2,
+        "s": 10.5701,
+        "d": 7.1593,
+        "due": "2026-12-24",
+        "last": "2026-12-15",
+        "reps": 3,
         "lapses": 0,
         "dose": true
       },
@@ -61,6 +61,13 @@
             "probe"
           ],
           "receipts_under_previous": 1
+        },
+        {
+          "at": "2026-12-15",
+          "fields": [
+            "probe"
+          ],
+          "receipts_under_previous": 2
         }
       ]
     },
@@ -95,11 +102,11 @@
         "hook": "Drag a data source (web page, public training corpus, internal DB) across the boundary line and watch which controls switch on; the 'internal means safe' learner sees the internal DB become reachable via a web page through the model."
       },
       "fsrs": {
-        "s": 3.7145,
-        "d": 5.1618,
-        "due": "2026-12-13",
-        "last": "2026-12-09",
-        "reps": 1,
+        "s": 7.3062,
+        "d": 6.0315,
+        "due": "2026-12-18",
+        "last": "2026-12-15",
+        "reps": 2,
         "lapses": 0,
         "dose": true
       },
@@ -194,25 +201,25 @@
         "hook": "Step through an email-summarizer: toggle whether the assistant has a 'send' tool and whether untrusted content is labelled, and watch the hidden instruction travel from inbox to model to attacker server, or stop."
       },
       "fsrs": {
-        "s": 1.4003,
-        "d": 6.3916,
-        "due": "2026-12-11",
-        "last": "2026-12-10",
-        "reps": 1,
+        "s": 3.6963,
+        "d": 7.2232,
+        "due": "2026-12-18",
+        "last": "2026-12-15",
+        "reps": 2,
         "lapses": 0,
         "dose": true
       },
-      "state": "learning",
+      "state": "review",
       "artifact": "artifacts/owasp-llm-top10-2025/prompt-injection-indirect.html",
       "arc": 1
     },
     "excessive-agency": {
       "claim": "Excessive Agency (LLM06) arises from three over-grants (excessive functionality, excessive permissions, excessive autonomy) that let hallucinated or injected model output trigger damaging real actions, so tools must be minimal, least-privileged, run in the user's context, and authorized by downstream systems or a human rather than by the model's judgement. [Source: OWASP LLM06:2025 (expanded for agentic architectures per OWASP's Nov 2024 announcement; 2023 entry LLM08 Excessive Agency); Wilson ch07. Scenario: an email assistant whose read extension can also send is hit by a crafted email and forwards the inbox to an attacker (OWASP LLM06 scenario). Image: a work-experience intern handed the club chequebook, the transfer-portal login and the authority to sign players without the manager's nod.]",
-      "probe": "An email assistant can read, send and delete mail using the user's full-account OAuth token and acts without asking for confirmation. Name the three root causes of Excessive Agency, map each to a flaw in this design, and give one OWASP mitigation for each root cause.",
+      "probe": "A company deploys an LLM assistant whose only job is to summarize each employee's inbox every morning. The developers connected it to a mail integration that exposes read, send and delete operations, authenticated with an OAuth token granted every mail scope, and the app executes whatever tool calls the model emits. Identify the three root causes of Excessive Agency in this design, say what in the design shows each one, and give one OWASP mitigation per cause.",
       "rubric": [
         "names excessive functionality, excessive permissions and excessive autonomy",
-        "maps each to the design: send/delete tools not needed; full-account token; no confirmation on high-impact actions",
-        "gives a mitigation per cause (e.g. remove or narrow tools; read-only / least-privilege scopes and user's own context; human approval or authorization enforced in the downstream system)"
+        "maps each to the design: send/delete are not needed for summarizing; the token has every scope instead of read-only; tool calls are executed with no approval or downstream check",
+        "gives a mitigation per cause (e.g. remove unneeded tools; read-only / least-privilege scope in the user's own context; human approval for high-impact actions or authorization enforced in the downstream system)"
       ],
       "transfer_probe": "A fantasy-league bot may query stats, but its API key also lets it trade players and change league rules. Identify which Excessive Agency root causes apply and how you would fix each.",
       "why_chain": [
@@ -237,16 +244,27 @@
         "hook": "Turn three dials (tools, permission scope, approval gate) and watch the blast radius of the same injected email shrink."
       },
       "fsrs": {
-        "s": null,
-        "d": null,
-        "due": null,
-        "last": null,
-        "reps": 0,
-        "lapses": 0
+        "s": 1.4003,
+        "d": 6.3916,
+        "due": "2026-12-16",
+        "last": "2026-12-15",
+        "reps": 1,
+        "lapses": 0,
+        "dose": true
       },
-      "state": "new",
+      "state": "learning",
       "artifact": null,
-      "arc": 1
+      "arc": 1,
+      "revised": [
+        {
+          "at": "2026-12-15",
+          "fields": [
+            "probe",
+            "rubric"
+          ],
+          "receipts_under_previous": 1
+        }
+      ]
     },
     "improper-output-handling": {
       "claim": "Improper Output Handling (LLM05) is passing model output to downstream interpreters (browser, SQL, shell, file paths) without validation or context-aware encoding, which gives anyone who can steer the prompt indirect access to XSS, SQL injection, path traversal or remote code execution, so the model must be treated as an untrusted user. [Source: OWASP LLM05:2025 (2023 name: Insecure Output Handling, LLM02); Wilson ch07 on zero trust. Scenario: a summarized web page carries injected instructions that make the LLM encode sensitive data and send it to an attacker's server (OWASP LLM05 scenario 6); LLM-generated SQL run unparameterized can drop tables. Image: a substitute whispers the play from the dugout and the goalkeeper executes every whisper without looking up; or a board-game app that pastes a drawn card's text straight into its rules engine.]",

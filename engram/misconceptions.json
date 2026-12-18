@@ -46,5 +46,29 @@
     "node": "trust-boundaries",
     "description": "Live web retrieval treated as 'the same problem as training data' (poisoning) rather than as the primary channel for indirect prompt injection at inference time; indirect injection attributed only to internal retrieval",
     "status": "open"
+  },
+  {
+    "id": "m_1797342775343_140286_000",
+    "ts": "2026-12-15",
+    "topic": "owasp-llm-top10-2025",
+    "node": "trust-boundaries",
+    "description": "treats user input and output rendering as two separate crossings, and folds live external data sources and internal services into a single 'internal knowledge sources' crossing",
+    "status": "open"
+  },
+  {
+    "id": "m_1797342775453_140287_000",
+    "ts": "2026-12-15",
+    "topic": "owasp-llm-top10-2025",
+    "node": "prompt-injection-indirect",
+    "description": "direct prompt injection only harms the attacker himself ('he kinda harms himself because he will see the end of it'). It can also leak the system prompt or internal data, or trigger tools that affect others",
+    "status": "open"
+  },
+  {
+    "id": "m_1797343857137_152156_000",
+    "ts": "2026-12-15",
+    "topic": "owasp-llm-top10-2025",
+    "node": "excessive-agency",
+    "description": "the token must be able to do whatever the tools do (permissions sized to the tool list, not to the user's own context)",
+    "status": "open"
   }
 ]
