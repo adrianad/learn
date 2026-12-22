@@ -5,3 +5,5 @@
 {"ts": "2026-12-09", "kind": "learn", "mode": "sprint", "minutes": 15, "items": 1, "notes": "encoded trust-boundaries (recalled/good); explorable built as homework"}
 {"ts": "2026-12-10", "kind": "learn", "mode": "sprint", "minutes": 30, "items": 2, "notes": "review instruction-data-blur (partial); encoded prompt-injection-indirect (partial); explorable built"}
 {"ts": "2026-12-15", "kind": "learn", "mode": "sprint", "minutes": 35, "items": 4, "notes": "3 reviews (1 recalled, 2 partial); encoded excessive-agency (partial, probe fixed)"}
+{"ts": "2026-12-21", "kind": "learn", "mode": "sprint", "minutes": 20, "items": 1, "notes": "node improper-output-handling encoded, partial; probe rewritten to transfer case"}
+{"ts": "2026-12-22", "kind": "review", "mode": "sprint", "minutes": 15, "items": 4, "notes": "4 owasp reviews: 1 recalled, 2 partial, 1 lapsed"}

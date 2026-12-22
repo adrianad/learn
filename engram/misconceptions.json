@@ -70,5 +70,21 @@
     "node": "excessive-agency",
     "description": "the token must be able to do whatever the tools do (permissions sized to the tool list, not to the user's own context)",
     "status": "open"
+  },
+  {
+    "id": "m_1797956110231_3295551_000",
+    "ts": "2026-12-22",
+    "topic": "owasp-llm-top10-2025",
+    "node": "improper-output-handling",
+    "description": "Confuses LLM05 Improper Output Handling with LLM06 Excessive Agency",
+    "status": "open"
+  },
+  {
+    "id": "m_1797956110355_3295555_000",
+    "ts": "2026-12-22",
+    "topic": "owasp-llm-top10-2025",
+    "node": "improper-output-handling",
+    "description": "Believes a parameterized tool call (create_file(filename)) makes output safe, though the model-chosen value itself (path) is the attack",
+    "status": "open"
   }
 ]
