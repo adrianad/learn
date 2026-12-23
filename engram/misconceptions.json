@@ -86,5 +86,21 @@
     "node": "improper-output-handling",
     "description": "Believes a parameterized tool call (create_file(filename)) makes output safe, though the model-chosen value itself (path) is the attack",
     "status": "open"
+  },
+  {
+    "id": "m_1798040919753_194106_000",
+    "ts": "2026-12-23",
+    "topic": "owasp-llm-top10-2025",
+    "node": "improper-output-handling",
+    "description": "Treats 'parameterize' as a universal output control; it fits SQL/shell args, not rendered Markdown (needs encoding) or file names (need validation)",
+    "status": "open"
+  },
+  {
+    "id": "m_1798040919870_194107_000",
+    "ts": "2026-12-23",
+    "topic": "owasp-llm-top10-2025",
+    "node": "prompt-injection-direct",
+    "description": "Believes all direct-injection techniques work by overwhelming the model; delimiters, role-play, obfuscation work by reframing or disguise",
+    "status": "open"
   }
 ]

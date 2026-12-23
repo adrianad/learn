@@ -152,11 +152,11 @@
       "kind": "concept",
       "viz": null,
       "fsrs": {
-        "s": 13.8206,
-        "d": 3.932,
-        "due": "2026-12-23",
-        "last": "2026-12-09",
-        "reps": 1,
+        "s": 22.8012,
+        "d": 4.8398,
+        "due": "2026-12-26",
+        "last": "2026-12-23",
+        "reps": 2,
         "lapses": 0,
         "dose": true
       },
@@ -297,15 +297,15 @@
       "kind": "concept",
       "viz": null,
       "fsrs": {
-        "s": 0.673,
-        "d": 8.0928,
-        "due": "2026-12-23",
-        "last": "2026-12-22",
-        "reps": 2,
+        "s": 1.054,
+        "d": 8.8716,
+        "due": "2026-12-24",
+        "last": "2026-12-23",
+        "reps": 3,
         "lapses": 1,
         "dose": true
       },
-      "state": "learning",
+      "state": "review",
       "artifact": null,
       "arc": 1,
       "revised": [
