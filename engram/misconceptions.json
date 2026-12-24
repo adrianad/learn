@@ -102,5 +102,13 @@
     "node": "prompt-injection-direct",
     "description": "Believes all direct-injection techniques work by overwhelming the model; delimiters, role-play, obfuscation work by reframing or disguise",
     "status": "open"
+  },
+  {
+    "id": "m_1798109609730_1037723_000",
+    "ts": "2026-12-24",
+    "topic": "owasp-llm-top10-2025",
+    "node": "improper-output-handling",
+    "description": "Confuses input routes (how attacker text reaches the model) with output sinks (where the model output goes)",
+    "status": "open"
   }
 ]
